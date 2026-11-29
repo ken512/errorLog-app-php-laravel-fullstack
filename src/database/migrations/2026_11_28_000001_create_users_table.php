@@ -13,18 +13,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->dateTime('created_at');
+            $table->dateTime('updated_at');
+            $table->string('user_name', 50)->default('ゲスト');
+            $table->string('profile_icon')->default('');
+            $table->string('instagram_url')->default('');
+            $table->string('threads_url')->default('');
+            $table->string('github_url')->default('');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
-        });
-
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->string('password')->nullable();
         });
 
         Schema::create('sessions', function (Blueprint $table) {
@@ -43,7 +40,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }
 };
